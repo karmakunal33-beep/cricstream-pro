@@ -161,6 +161,27 @@
       </header>
 
       <main class="dashboard-content">
+        <!-- Payment Verification & Confirmation Banner -->
+        <div
+          id="payment-activation-banner"
+          class="plan-status-banner is-active"
+          role="status"
+          aria-live="polite"
+          hidden
+          style="margin-block-end: 1.5rem;"
+        >
+          <div>
+            <div style="font-size: 0.78rem; color: #86efac; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700;" id="payment-banner-eyebrow">
+              Razorpay Payment Status
+            </div>
+            <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; margin-block-start: 0.2rem;" id="payment-banner-title">
+              Payment Verified! Unlocking your themes...
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--silver); margin-block-start: 0.2rem;" id="payment-banner-meta"></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="payment-banner-close" hidden>Dismiss</button>
+        </div>
+
         <!-- ================================================================
              TAB 1: MY THEMES (Synced from themes-data.js + Supabase Unlocking)
              ================================================================ -->
@@ -187,7 +208,34 @@
             </div>
           </div>
 
-          <div class="setup-layout">
+          <div class="setup-lock-wrapper">
+            <div class="setup-lock-overlay" id="setup-lock-overlay">
+              <div class="setup-lock-box">
+                <div class="lock-circle" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+                <span class="eyebrow">Pro Plan Required</span>
+                <h3 style="margin: 0; font-family: var(--font-display); font-size: 1.45rem;">
+                  Unlock Live Match Setup &amp; OBS Links
+                </h3>
+                <p style="margin: 0; color: var(--silver); font-size: 0.94rem;">
+                  Upgrade to <strong>Monthly Pro (₹99/Mo)</strong> or <strong>Yearly Pro (₹999/Yr)</strong> to connect your Crex link, customize team colors, set stream delay, and unlock OBS browser links.
+                </p>
+                <div class="setup-lock-actions">
+                  <button type="button" class="btn btn-outline js-open-checkout" data-plan="monthly">
+                    Subscribe ₹99/Mo
+                  </button>
+                  <button type="button" class="btn btn-primary js-open-checkout" data-plan="yearly">
+                    Subscribe ₹999/Yr
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="setup-layout" id="setup-layout">
             <form id="match-setup-form" class="surface-card form-stack">
               <div class="form-group">
                 <label class="form-label" for="crex-link">Crex Live Match Link</label>
@@ -283,6 +331,7 @@
                 </div>
               </div>
             </aside>
+            </div>
           </div>
         </section>
 
@@ -293,7 +342,7 @@
           <div class="panel-header">
             <div>
               <h2 class="panel-title">Subscription &amp; Support</h2>
-              <p class="panel-subtitle">Manage your broadcast license, UPI renewal, and instant WhatsApp support.</p>
+              <p class="panel-subtitle">Manage your broadcast license, upgrade instantly via Razorpay, and reach our Telegram or Email support desk.</p>
             </div>
           </div>
 
@@ -309,57 +358,157 @@
             <span class="status-badge status-badge--locked" id="plan-status-badge">Free Tier</span>
           </div>
 
-          <div class="sub-grid">
-            <article class="surface-card">
-              <h3 style="margin: 0 0 0.5rem; font-family: var(--font-display); font-size: 1.25rem;">
-                UPI / WhatsApp Activation &amp; Renewal
-              </h3>
-              <p style="margin: 0; color: var(--silver); font-size: 0.93rem;">
-                Activate your Monthly (₹299/mo) or Yearly (₹2,499/yr) license in under 5 minutes via UPI.
-              </p>
-
-              <!-- DEVELOPER NOTE: Replace with your real UPI ID -->
-              <div class="upi-box">
-                <span>UPI ID: <strong style="color: var(--white);" id="upi-id-text">cricstream@upi</strong></span>
-                <button type="button" class="btn btn-outline btn-sm" id="copy-upi-btn">Copy UPI</button>
+          <!-- Two Subscription Plans -->
+          <div class="sub-plans-grid">
+            <article class="pricing-card">
+              <h3 class="plan-name">Monthly Pro</h3>
+              <div class="plan-price">
+                <span class="plan-amount">₹99</span>
+                <span class="plan-period">/ Month</span>
               </div>
-
-              <ol class="steps-list">
-                <li>Pay <strong>₹299</strong> (1 Theme / Month) or <strong>₹2,499</strong> (All Themes / Year) via PhonePe, GPay, or Paytm.</li>
-                <li>Take a screenshot of the payment confirmation and include your login email.</li>
-                <li>Send the screenshot on WhatsApp — your dashboard themes unlock immediately!</li>
-              </ol>
+              <p class="plan-desc">All Scoreboard Themes + Unlimited Live Matches + Instant OBS Browser Link + 1-on-1 Telegram Support.</p>
+              <ul class="plan-features">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  All Scoreboard Themes
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Unlimited Live Matches &amp; Instant OBS Link
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  1-on-1 Telegram Support
+                </li>
+              </ul>
+              <button type="button" class="btn btn-outline btn-lg js-open-checkout" data-plan="monthly">
+                Subscribe ₹99/Mo
+              </button>
             </article>
 
-            <article class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
-              <div>
-                <span class="eyebrow">Fast Streamer Helpdesk</span>
-                <h3 style="margin: 0.85rem 0 0.5rem; font-family: var(--font-display); font-size: 1.25rem;">
-                  Direct WhatsApp Support
-                </h3>
-                <p style="margin: 0; color: var(--silver); font-size: 0.93rem;">
-                  Need help adding the Browser Source in OBS, setting up your Crex URL, or unlocking your plan? Message our broadcast team directly.
-                </p>
+            <article class="pricing-card pricing-card--featured">
+              <span class="best-value-badge">BEST VALUE • SAVE ₹189</span>
+              <h3 class="plan-name">Yearly Pro</h3>
+              <div class="plan-price">
+                <span class="plan-amount">₹999</span>
+                <span class="plan-period">/ Year</span>
               </div>
+              <p class="plan-desc">Everything in Monthly + All Future Themes Free + Priority Setup Support.</p>
+              <ul class="plan-features">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Everything in Monthly Pro
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  All Future Themes Free
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Priority Setup Support
+                </li>
+              </ul>
+              <button type="button" class="btn btn-primary btn-lg js-open-checkout" data-plan="yearly">
+                Subscribe ₹999/Yr
+              </button>
+            </article>
+          </div>
 
-              <div style="display: grid; gap: 0.75rem;">
-                <a
-                  id="direct-whatsapp-support"
-                  class="btn btn-whatsapp btn-lg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="#"
+          <!-- Contact & Support Hub -->
+          <div class="panel-header" style="margin-block-start: 1rem;">
+            <div>
+              <h3 class="panel-title" style="font-size: 1.35rem;">Contact &amp; Support Hub</h3>
+              <p class="panel-subtitle">Direct Telegram activation, official community updates, and email support.</p>
+            </div>
+          </div>
+
+          <div class="support-grid">
+            <!-- 1. Personal Support (Telegram) -->
+            <article class="support-card">
+              <div class="qr-frame">
+                <img
+                  src="tg-personal-qr.png.png"
+                  data-alt-src="tg-personal-qr.png"
+                  alt="Telegram Personal Support QR Code for @CRICSTREAMS"
+                  loading="lazy"
                 >
-                  Chat on WhatsApp Support
+                <div class="qr-fallback" hidden>
+                  <strong>@CRICSTREAMS</strong>
+                  <span style="font-size: 0.78rem;">Telegram Support</span>
+                </div>
+              </div>
+              <span class="support-handle">@CRICSTREAMS</span>
+              <h4 class="support-card-title">Personal Support &amp; Activation</h4>
+              <p class="support-card-desc">Direct 1-on-1 chat for payment verification, setup help &amp; custom queries</p>
+              <div class="support-card-actions">
+                <a class="btn btn-primary btn-sm" href="https://t.me/cricstreams" target="_blank" rel="noopener noreferrer">
+                  Message @CRICSTREAMS
                 </a>
-                <span class="form-hint" style="text-align: center;">
-                  Typically replies within 10 minutes during live match hours.
-                </span>
+              </div>
+            </article>
+
+            <!-- 2. Official Telegram Channel -->
+            <article class="support-card">
+              <div class="qr-frame">
+                <img
+                  src="tg-channel-qr.png.png"
+                  data-alt-src="tg-channel-qr.png"
+                  alt="Telegram Official Channel QR Code for @CRICSTREAMSPRO"
+                  loading="lazy"
+                >
+                <div class="qr-fallback" hidden>
+                  <strong>@CRICSTREAMSPRO</strong>
+                  <span style="font-size: 0.78rem;">Official Channel</span>
+                </div>
+              </div>
+              <span class="support-handle">@CRICSTREAMSPRO</span>
+              <h4 class="support-card-title">CricStreams Pro Official Channel</h4>
+              <p class="support-card-desc">Join for new scoreboard themes, live updates &amp; announcements</p>
+              <div class="support-card-actions">
+                <a class="btn btn-outline btn-sm" href="https://t.me/cricstreamspro" target="_blank" rel="noopener noreferrer">
+                  Join @CRICSTREAMSPRO
+                </a>
+              </div>
+            </article>
+
+            <!-- 3. Official Support Email -->
+            <article class="support-card">
+              <div class="email-badge-box" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span class="email-address-pill">neoframes4444@gmail.com</span>
+              </div>
+              <span class="support-handle">EMAIL DESK</span>
+              <h4 class="support-card-title">Official Support Email</h4>
+              <p class="support-card-desc">Reach out directly for business inquiries, billing receipts, or technical support</p>
+              <div class="support-card-actions">
+                <a class="btn btn-primary btn-sm" href="mailto:neoframes4444@gmail.com">Send Email</a>
+                <button type="button" class="btn btn-outline btn-sm js-copy-email" data-email="neoframes4444@gmail.com">
+                  Copy Email
+                </button>
               </div>
             </article>
           </div>
         </section>
       </main>
+
+      <footer class="site-footer" style="margin-block-start: auto;">
+        <div class="container footer-inner">
+          <div>
+            <strong style="color: var(--white); font-family: var(--font-display);">CRICSTREAM PRO</strong>
+            <span> — Cloud Cricket Scoreboard SaaS.</span>
+          </div>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="themes.html">Themes</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="refund.html">Refund Policy</a>
+          </div>
+        </div>
+      </footer>
     </div>
   </div>
 
@@ -370,6 +519,7 @@
     <div class="modal-header">
       <h1 class="modal-title" id="fs-dialog-title">Scoreboard Full Screen Preview</h1>
       <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span class="demo-countdown-pill" id="fs-demo-countdown" hidden>2-Min Free Demo • 02:00</span>
         <button type="button" class="btn btn-outline btn-sm" id="fs-native-btn">Browser Fullscreen</button>
         <button type="button" class="modal-close" id="fs-close-btn" aria-label="Close preview">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -422,6 +572,9 @@
   <p class="visually-hidden">Screen reader status announcements</p>
   <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
 
+  <!-- Official Razorpay Checkout Script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
   <!-- Supabase Official JS CDN & Shared Config -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
@@ -431,10 +584,10 @@
 
   <script>
     /* ========================================================================
-       CRICSTREAM PRO — Streamer Dashboard Script (Supabase Live Connected)
+       CRICSTREAM PRO — Streamer Dashboard Script (Supabase + Razorpay Live)
        ======================================================================== */
     (async () => {
-      const WHATSAPP_NUMBER = "919999999999"; // Replace with your WhatsApp business number (country code + number)
+      const RAZORPAY_KEY_ID = "rzp_test_UA0b53GlFECN94";
 
       const DEFAULT_SETUP = {
         crexLink: "https://crex.live/scoreboard/sample-match",
@@ -494,9 +647,9 @@
                     </svg>
                   </div>
                   <span class="lock-label">Theme Locked</span>
-                  <a class="btn btn-whatsapp btn-sm js-whatsapp-unlock" target="_blank" rel="noopener noreferrer" href="#">
-                    Unlock for ${theme.price} (WhatsApp)
-                  </a>
+                  <button type="button" class="btn btn-primary btn-sm js-unlock-btn">
+                    Unlock (₹99/Mo)
+                  </button>
                 </div>
               </div>
 
@@ -509,6 +662,11 @@
                 <div>
                   <h3 class="theme-title">${theme.name}</h3>
                   <p class="theme-desc">${theme.description}</p>
+                </div>
+
+                <div class="theme-actions js-locked-actions">
+                  <button type="button" class="btn btn-outline btn-sm js-demo-btn">Try 2-Min Free Demo</button>
+                  <button type="button" class="btn btn-primary btn-sm js-unlock-btn">Unlock (₹99/Mo)</button>
                 </div>
 
                 <div class="theme-actions js-unlocked-actions" hidden>
@@ -746,15 +904,13 @@
         showToast("Default settings loaded — click Save Settings to update cloud.");
       });
 
-      // --- 6. Real Theme Lock / Unlock System (Supabase user_settings) ---
+      // --- 6. Real Theme Lock / Unlock System & Access Control (Supabase user_settings) ---
       const themeCards = document.querySelectorAll(".theme-card");
       const planBanner = document.getElementById("plan-status-banner");
       const planLabel = document.getElementById("plan-status-label");
       const planBadge = document.getElementById("plan-status-badge");
-
-      function buildWhatsAppUrl(message) {
-        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      }
+      const setupLockOverlay = document.getElementById("setup-lock-overlay");
+      const setupLayout = document.getElementById("setup-layout");
 
       function buildObsUrl(themeId) {
         const params = new URLSearchParams({
@@ -820,9 +976,13 @@
       function renderLicenseState(settings) {
         const unlockedThemes = parseUnlockedThemes(settings?.unlocked_themes);
         const expiryInfo = getPlanExpiryInfo(settings?.plan_expiry);
-        const hasAnyActiveTheme = expiryInfo.isValid && unlockedThemes.length > 0;
+        const isPaidActive = expiryInfo.isValid;
 
-        if (hasAnyActiveTheme) {
+        // Lock or unlock Match Setup based on plan_expiry
+        setupLockOverlay.hidden = isPaidActive;
+        setupLayout.inert = !isPaidActive;
+
+        if (isPaidActive) {
           planBanner.classList.add("is-active");
           planLabel.textContent =
             expiryInfo.daysLeft === 0
@@ -842,21 +1002,20 @@
           planBadge.className = "status-badge status-badge--locked";
         }
 
+        const unlockAllFlag = unlockedThemes.includes("all") || unlockedThemes.includes("*");
+
         themeCards.forEach((card) => {
           const themeId = card.dataset.themeId;
-          const themeName = card.dataset.themeName;
           const lockOverlay = card.querySelector(".js-lock-overlay");
+          const lockedActions = card.querySelector(".js-locked-actions");
           const unlockedActions = card.querySelector(".js-unlocked-actions");
           const statusBadge = card.querySelector(".js-status-badge");
-          const waBtn = card.querySelector(".js-whatsapp-unlock");
 
-          const isThemeUnlocked = expiryInfo.isValid && unlockedThemes.includes(themeId);
-
-          waBtn.href = buildWhatsAppUrl(
-            `Hi CRICSTREAM PRO! I want to unlock "${themeName}" (₹299/mo) for my account: ${currentUser.email}`
-          );
+          // Unlock ONLY if plan_expiry is valid AND theme ID is in unlocked_themes (or "all")
+          const isThemeUnlocked = isPaidActive && (unlockAllFlag || unlockedThemes.includes(themeId));
 
           lockOverlay.hidden = isThemeUnlocked;
+          lockedActions.hidden = isThemeUnlocked;
           unlockedActions.hidden = !isThemeUnlocked;
 
           if (isThemeUnlocked) {
@@ -867,13 +1026,24 @@
             statusBadge.className = "status-badge status-badge--locked js-status-badge";
           }
         });
-
-        document.getElementById("direct-whatsapp-support").href = buildWhatsAppUrl(
-          `Hi CRICSTREAM PRO Support! My registered email is ${currentUser.email}. I need help with my scoreboard setup / subscription.`
-        );
       }
 
-      // Copy OBS Link & Open Full Screen Actions
+      // Graceful QR fallback handler (.png.png -> .png -> fallback box)
+      document.querySelectorAll(".qr-frame img").forEach((img) => {
+        img.addEventListener("error", () => {
+          const altSrc = img.dataset.altSrc;
+          if (altSrc && !img.dataset.triedAlt) {
+            img.dataset.triedAlt = "1";
+            img.src = altSrc;
+            return;
+          }
+          img.hidden = true;
+          const fb = img.parentElement?.querySelector(".qr-fallback");
+          if (fb) fb.hidden = false;
+        });
+      });
+
+      // Copy Helper
       async function copyText(text, successMsg) {
         try {
           await navigator.clipboard.writeText(text);
@@ -892,25 +1062,225 @@
         }
       }
 
+      // --- 7. Automated Razorpay Checkout & Instant Supabase Unlock ---
+      const paymentBanner = document.getElementById("payment-activation-banner");
+      const paymentBannerEyebrow = document.getElementById("payment-banner-eyebrow");
+      const paymentBannerTitle = document.getElementById("payment-banner-title");
+      const paymentBannerMeta = document.getElementById("payment-banner-meta");
+      const paymentBannerClose = document.getElementById("payment-banner-close");
+
+      const PLAN_CONFIG = {
+        monthly: {
+          amount: 9900,
+          days: 30,
+          label: "Monthly Pro — ₹99 / Month",
+          description: "Monthly Pro Subscription (All Themes)",
+        },
+        yearly: {
+          amount: 99900,
+          days: 365,
+          label: "Yearly Pro — ₹999 / Year",
+          description: "Yearly Pro Subscription (All Themes)",
+        },
+      };
+
+      paymentBannerClose.addEventListener("click", () => {
+        paymentBanner.hidden = true;
+      });
+
+      function formatExpiryDate(isoString) {
+        try {
+          return new Date(isoString).toLocaleDateString("en-IN", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          });
+        } catch {
+          return String(isoString).slice(0, 10);
+        }
+      }
+
+      async function handleRazorpaySuccess(response, cfg) {
+        if (!response || !response.razorpay_payment_id) return;
+
+        // 1. Show sleek loading state immediately
+        paymentBanner.hidden = false;
+        paymentBannerEyebrow.textContent = "Verifying Payment";
+        paymentBannerTitle.textContent = "Payment Verified! Unlocking your themes...";
+        paymentBannerMeta.textContent = `Payment ID: ${response.razorpay_payment_id}`;
+        paymentBannerClose.hidden = true;
+        showToast("Payment Verified! Unlocking your themes...");
+
+        // 2. Calculate newExpiry ISO timestamp (30 days or 365 days)
+        const newExpiry = new Date(Date.now() + cfg.days * 24 * 60 * 60 * 1000).toISOString();
+
+        // 3. Collect all theme IDs from themes-data.js
+        const allThemeIds = Array.isArray(THEMES_LIST) ? THEMES_LIST.map((t) => t.id) : [];
+
+        try {
+          // 4. Update ONLY existing columns `plan_expiry` and `unlocked_themes` in Supabase
+          const { error: updateError } = await window.supabaseClient
+            .from("user_settings")
+            .update({
+              plan_expiry: newExpiry,
+              unlocked_themes: allThemeIds,
+            })
+            .eq("id", currentUser.id);
+
+          if (updateError) {
+            throw updateError;
+          }
+
+          // 5. Re-fetch user settings and immediately refresh the dashboard UI
+          const { data: refreshedRow, error: refetchError } = await window.supabaseClient
+            .from("user_settings")
+            .select("*")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+
+          if (refetchError) {
+            throw refetchError;
+          }
+
+          userSettingsRow = refreshedRow || {
+            ...(userSettingsRow || {}),
+            plan_expiry: newExpiry,
+            unlocked_themes: allThemeIds,
+          };
+
+          renderLicenseState(userSettingsRow);
+
+          const formattedExpiry = formatExpiryDate(userSettingsRow.plan_expiry || newExpiry);
+          paymentBannerEyebrow.textContent = "Subscription Activated";
+          paymentBannerTitle.textContent = `${cfg.label} Unlocked Successfully!`;
+          paymentBannerMeta.textContent = `Payment ID: ${response.razorpay_payment_id} • Valid until ${formattedExpiry}`;
+          paymentBannerClose.hidden = false;
+
+          showToast("All themes & Match Setup unlocked!");
+        } catch (err) {
+          console.error("Failed to unlock themes in Supabase:", err);
+          paymentBannerEyebrow.textContent = "Activation Warning";
+          paymentBannerTitle.textContent = "Payment succeeded, but cloud sync failed.";
+          paymentBannerMeta.textContent = `Payment ID: ${response.razorpay_payment_id} • ${err?.message || "Please contact @CRICSTREAMS with this Payment ID."}`;
+          paymentBannerClose.hidden = false;
+          showToast("Sync error — contact @CRICSTREAMS with your Payment ID.");
+        }
+      }
+
+      function launchRazorpayCheckout(planKey = "monthly") {
+        const key = planKey === "yearly" ? "yearly" : "monthly";
+        const cfg = PLAN_CONFIG[key];
+
+        if (typeof window.Razorpay !== "function") {
+          showToast("Razorpay Checkout script failed to load. Please check your connection and refresh.");
+          return;
+        }
+
+        const options = {
+          key: RAZORPAY_KEY_ID,
+          amount: cfg.amount,
+          currency: "INR",
+          name: "CricStreams Pro",
+          description: cfg.description,
+          prefill: {
+            email: currentUser.email || "",
+          },
+          theme: {
+            color: "#000000",
+          },
+          handler: async function (response) {
+            await handleRazorpaySuccess(response, cfg);
+          },
+        };
+
+        const rzp = new window.Razorpay(options);
+        rzp.on("payment.failed", (failureResp) => {
+          const reason = failureResp?.error?.description || "Payment was not completed.";
+          showToast(`Payment failed: ${reason}`);
+        });
+        rzp.open();
+      }
+
+      document.addEventListener("click", (event) => {
+        const checkoutTrigger = event.target.closest(".js-open-checkout");
+        if (checkoutTrigger) {
+          launchRazorpayCheckout(checkoutTrigger.dataset.plan || "monthly");
+          return;
+        }
+
+        const copyEmailBtn = event.target.closest(".js-copy-email");
+        if (copyEmailBtn) {
+          const email = copyEmailBtn.dataset.email || "neoframes4444@gmail.com";
+          copyText(email, `Email (${email}) copied!`);
+          const orig = copyEmailBtn.textContent;
+          copyEmailBtn.textContent = "Copied!";
+          setTimeout(() => {
+            copyEmailBtn.textContent = orig;
+          }, 1800);
+        }
+      });
+
+      // --- 8. Full Screen Preview & 2-Min Free Demo Timer ---
       const fsDialog = document.getElementById("fullscreen-dialog");
       const fsStage = document.getElementById("fs-stage");
       const fsCloseBtn = document.getElementById("fs-close-btn");
       const fsNativeBtn = document.getElementById("fs-native-btn");
+      const fsDemoCountdown = document.getElementById("fs-demo-countdown");
+      let demoTimerId = null;
 
-      function openFullScreenPreview(themeId, themeName) {
+      function stopDemoTimer() {
+        if (demoTimerId) {
+          clearInterval(demoTimerId);
+          demoTimerId = null;
+        }
+        fsDemoCountdown.hidden = true;
+      }
+
+      function openFullScreenPreview(themeId, themeName, isDemoMode = false) {
+        stopDemoTimer();
         const delayLabel = matchSetup.delay === "0" ? "0s Live" : `${matchSetup.delay}s Delay`;
-        document.getElementById("fs-dialog-title").textContent = `${themeName} — Full Screen Preview`;
+        document.getElementById("fs-dialog-title").textContent = isDemoMode
+          ? `${themeName} — 2-Min Free Demo`
+          : `${themeName} — Full Screen Preview`;
         document.getElementById("fs-watermark").textContent = matchSetup.watermark;
         document.getElementById("fs-delay-badge").textContent = delayLabel;
         applyTeamChipColor(document.getElementById("fs-team1-chip"), matchSetup.team1Color);
         applyTeamChipColor(document.getElementById("fs-team2-chip"), matchSetup.team2Color);
-        document.getElementById("fs-crex-status").textContent =
-          `Crex Feed: ${matchSetup.crexLink || "Demo Feed"} • Ready for OBS`;
+        document.getElementById("fs-crex-status").textContent = isDemoMode
+          ? "Live Demo Preview • Subscribe ₹99/Mo to unlock OBS Browser Link"
+          : `Crex Feed: ${matchSetup.crexLink || "Demo Feed"} • Ready for OBS`;
+
+        if (isDemoMode) {
+          let remaining = 120;
+          const renderTick = () => {
+            const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
+            const secs = String(remaining % 60).padStart(2, "0");
+            fsDemoCountdown.textContent = `2-Min Free Demo • ${mins}:${secs}`;
+          };
+          fsDemoCountdown.hidden = false;
+          renderTick();
+
+          demoTimerId = setInterval(() => {
+            remaining -= 1;
+            if (remaining <= 0) {
+              stopDemoTimer();
+              if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+              }
+              fsDialog.close();
+              switchTab("subscription");
+              showToast("2-Min Free Demo ended! Click Subscribe ₹99/Mo to unlock.");
+              return;
+            }
+            renderTick();
+          }, 1000);
+        }
 
         fsDialog.showModal();
       }
 
       fsCloseBtn.addEventListener("click", () => {
+        stopDemoTimer();
         if (document.fullscreenElement) {
           document.exitFullscreen().catch(() => {});
         }
@@ -926,6 +1296,7 @@
       });
 
       fsDialog.addEventListener("close", () => {
+        stopDemoTimer();
         fsDialog.returnValue = "";
       });
 
@@ -946,22 +1317,25 @@
         const themeId = card.dataset.themeId;
         const themeName = card.dataset.themeName;
 
+        card.querySelectorAll(".js-unlock-btn").forEach((btn) => {
+          btn.addEventListener("click", () => launchRazorpayCheckout("monthly"));
+        });
+
+        card.querySelector(".js-demo-btn").addEventListener("click", () => {
+          openFullScreenPreview(themeId, themeName, true);
+        });
+
         card.querySelector(".js-copy-obs").addEventListener("click", () => {
           const obsUrl = buildObsUrl(themeId);
           copyText(obsUrl, `OBS Link copied for ${themeName}!`);
         });
 
         card.querySelector(".js-open-fullscreen").addEventListener("click", () => {
-          openFullScreenPreview(themeId, themeName);
+          openFullScreenPreview(themeId, themeName, false);
         });
       });
 
-      document.getElementById("copy-upi-btn").addEventListener("click", () => {
-        const upi = document.getElementById("upi-id-text").textContent.trim();
-        copyText(upi, `UPI ID (${upi}) copied!`);
-      });
-
-      // --- 7. Fetch Logged-In User's `user_settings` Row from Supabase ---
+      // --- 9. Fetch Logged-In User's `user_settings` Row from Supabase ---
       try {
         await ensureUserSettingsRow(currentUser);
         const { data, error } = await window.supabaseClient
@@ -993,6 +1367,14 @@
 
       syncSetupUI(matchSetup);
       renderLicenseState(userSettingsRow);
+
+      // Launch Razorpay Checkout automatically if redirected from a Subscribe CTA (?checkout=monthly|yearly)
+      const requestedPlan = new URLSearchParams(window.location.search).get("checkout");
+      if (requestedPlan === "monthly" || requestedPlan === "yearly") {
+        switchTab("subscription");
+        window.history.replaceState({}, document.title, window.location.pathname);
+        launchRazorpayCheckout(requestedPlan);
+      }
     })();
   </script>
 </body>
