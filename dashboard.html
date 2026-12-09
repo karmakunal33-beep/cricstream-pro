@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Streamer Dashboard — CRICSTREAM PRO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="broadcast-grid-bg" aria-hidden="true"></div>
+
+  <!-- Subtle Cricket Background Layer -->
+  <div class="cricket-bg-stage" aria-hidden="true">
+    <svg class="cricket-float cricket-float--ball-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="32" cy="32" r="24" />
+      <path d="M18 14 Q32 32 18 50" stroke-dasharray="3 3" />
+      <path d="M46 14 Q32 32 46 50" stroke-dasharray="3 3" />
+    </svg>
+    <svg class="cricket-float cricket-float--bats-1" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <g transform="rotate(-32 48 48)">
+        <rect x="42" y="10" width="12" height="50" rx="4" />
+        <line x1="48" y1="60" x2="48" y2="84" stroke-width="3.5" />
+      </g>
+      <g transform="rotate(32 48 48)">
+        <rect x="42" y="10" width="12" height="50" rx="4" />
+        <line x1="48" y1="60" x2="48" y2="84" stroke-width="3.5" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="dashboard-shell" id="dashboard-shell" style="visibility: hidden;">
+    <!-- ==================================================================
+         LEFT SIDEBAR (3 Tabs + Animated Cricket Bat & Ball Logo)
+         ================================================================== -->
+    <aside class="sidebar" id="dashboard-sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-header">
+        <a class="brand-logo" href="index.html" aria-label="CricStream Pro Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="cricket-logo-svg" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <g class="cricket-bat-group">
+                <path d="M6.2 19.5 L14.8 10.9 L17.9 14 L9.3 22.6 Z" fill="currentColor" fill-opacity="0.18" />
+                <line x1="16.4" y1="12.4" x2="20.2" y2="8.6" stroke-width="2.2" />
+                <line x1="5.2" y1="23.6" x2="7.7" y2="21.1" stroke-width="2" />
+              </g>
+              <g class="cricket-ball-group">
+                <circle cx="20.5" cy="9.5" r="4.2" fill="#050505" stroke="currentColor" stroke-width="1.6" />
+                <path d="M18.2 6.8 Q20.5 9.5 18.2 12.2" stroke-width="1.1" stroke-dasharray="1.3 1.2" />
+                <path d="M22.8 6.8 Q20.5 9.5 22.8 12.2" stroke-width="1.1" stroke-dasharray="1.3 1.2" />
+              </g>
+            </svg>
+          </span>
+          <span>CRICSTREAM</span>
+          <span class="brand-pro">PRO</span>
+        </a>
+
+        <button type="button" class="sidebar-close" id="sidebar-close-btn" aria-label="Close sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" role="tablist" aria-label="Dashboard Sections">
+        <button
+          type="button"
+          class="sidebar-tab"
+          role="tab"
+          id="nav-tab-themes"
+          aria-controls="panel-themes"
+          aria-selected="true"
+          data-tab="themes"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          My Themes
+        </button>
+
+        <button
+          type="button"
+          class="sidebar-tab"
+          role="tab"
+          id="nav-tab-setup"
+          aria-controls="panel-setup"
+          aria-selected="false"
+          data-tab="setup"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Match Setup
+        </button>
+
+        <button
+          type="button"
+          class="sidebar-tab"
+          role="tab"
+          id="nav-tab-subscription"
+          aria-controls="panel-subscription"
+          aria-selected="false"
+          data-tab="subscription"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="1" y="4" width="22" height="16" rx="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+          Subscription &amp; Support
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>OBS Quick Tip</strong>
+        Add a <em>Browser Source</em> in OBS at <code>1920×1080</code> and paste your unlocked theme link.
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- ==================================================================
+         MAIN WORKSPACE (Topbar + Tab Panels)
+         ================================================================== -->
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="sidebar-toggle-btn"
+            id="sidebar-open-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="dashboard-sidebar"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+          <h1 class="topbar-title" id="topbar-section-title">My Themes</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-pill" title="Logged in streamer email">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="user-email-text" id="logged-in-email">Loading...</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="logout-btn">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- ================================================================
+             TAB 1: MY THEMES (Synced from themes-data.js + Supabase Unlocking)
+             ================================================================ -->
+        <section class="tab-panel" id="panel-themes" role="tabpanel" aria-labelledby="nav-tab-themes">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">My Broadcast Themes</h2>
+              <p class="panel-subtitle">Choose an overlay skin from your library, copy your unique OBS browser link, and go live.</p>
+            </div>
+          </div>
+
+          <!-- Dynamically populated from themes-data.js (THEMES_LIST) -->
+          <div class="themes-grid" id="themes-grid"></div>
+        </section>
+
+        <!-- ================================================================
+             TAB 2: MATCH SETUP (Saved to Supabase user_settings)
+             ================================================================ -->
+        <section class="tab-panel" id="panel-setup" role="tabpanel" aria-labelledby="nav-tab-setup" hidden>
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Match Setup &amp; Broadcast Sync</h2>
+              <p class="panel-subtitle">Paste your Crex live link, set channel branding, and calibrate stream delay.</p>
+            </div>
+          </div>
+
+          <div class="setup-layout">
+            <form id="match-setup-form" class="surface-card form-stack">
+              <div class="form-group">
+                <label class="form-label" for="crex-link">Crex Live Match Link</label>
+                <input
+                  class="form-control"
+                  type="url"
+                  id="crex-link"
+                  name="crexLink"
+                  placeholder="https://crex.live/scoreboard/..."
+                  spellcheck="false"
+                  required
+                >
+                <span class="form-hint">Paste any active Crex match URL to auto-sync live ball-by-ball telemetry.</span>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="channel-watermark">Channel Name / Watermark</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="channel-watermark"
+                    name="watermark"
+                    placeholder="e.g. CRICKET LIVE HD"
+                    maxlength="32"
+                    required
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="broadcast-delay">Broadcast Delay</label>
+                  <select class="form-control" id="broadcast-delay" name="delay">
+                    <option value="0">0s Live</option>
+                    <option value="10">10s</option>
+                    <option value="20">20s</option>
+                    <option value="30">30s</option>
+                    <option value="40">40s</option>
+                    <option value="60">60s</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="team1-color">Team 1 Custom Color</label>
+                  <div class="color-picker-row">
+                    <input class="color-input" type="color" id="team1-color" name="team1Color" value="#ffffff">
+                    <span class="color-hex" id="team1-color-hex">#FFFFFF</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="team2-color">Team 2 Custom Color</label>
+                  <div class="color-picker-row">
+                    <input class="color-input" type="color" id="team2-color" name="team2Color" value="#27272a">
+                    <span class="color-hex" id="team2-color-hex">#27272A</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; padding-block-start: 0.5rem;">
+                <button type="submit" class="btn btn-primary btn-lg" id="save-setup-btn">
+                  Save Settings
+                </button>
+                <button type="button" class="btn btn-outline btn-lg" id="reset-setup-btn">
+                  Reset Defaults
+                </button>
+              </div>
+            </form>
+
+            <!-- Live Preview Card -->
+            <aside class="surface-card" aria-label="Live Overlay Config Preview">
+              <h3 style="margin: 0 0 0.35rem; font-family: var(--font-display);">Live Overlay Preview</h3>
+              <p style="margin: 0 0 1.1rem; color: var(--silver); font-size: 0.88rem;">
+                Updates instantly as you edit your Match Setup settings.
+              </p>
+
+              <div class="live-preview-box">
+                <div class="preview-watermark-bar">
+                  <span style="color: var(--white); font-weight: 700;" id="live-preview-watermark">CRICSTREAM HD</span>
+                  <span id="live-preview-delay">DELAY: 0s Live</span>
+                </div>
+
+                <div class="preview-teams-strip">
+                  <div class="preview-team-chip" id="live-preview-t1" style="background: #ffffff; color: #050505;">TEAM 1</div>
+                  <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);">VS</span>
+                  <div class="preview-team-chip" id="live-preview-t2" style="background: #27272a; color: #ffffff;">TEAM 2</div>
+                </div>
+
+                <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--silver); word-break: break-all;">
+                  <strong style="color: var(--white);">Crex Feed:</strong>
+                  <span id="live-preview-url">Not configured yet</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 3: SUBSCRIPTION & SUPPORT
+             ================================================================ -->
+        <section class="tab-panel" id="panel-subscription" role="tabpanel" aria-labelledby="nav-tab-subscription" hidden>
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Subscription &amp; Support</h2>
+              <p class="panel-subtitle">Manage your broadcast license, UPI renewal, and instant WhatsApp support.</p>
+            </div>
+          </div>
+
+          <div class="plan-status-banner" id="plan-status-banner">
+            <div>
+              <div style="font-size: 0.82rem; color: var(--silver); text-transform: uppercase; letter-spacing: 0.06em;">
+                Current Plan Status
+              </div>
+              <div style="font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; margin-block-start: 0.2rem;" id="plan-status-label">
+                Free / Locked
+              </div>
+            </div>
+            <span class="status-badge status-badge--locked" id="plan-status-badge">Free Tier</span>
+          </div>
+
+          <div class="sub-grid">
+            <article class="surface-card">
+              <h3 style="margin: 0 0 0.5rem; font-family: var(--font-display); font-size: 1.25rem;">
+                UPI / WhatsApp Activation &amp; Renewal
+              </h3>
+              <p style="margin: 0; color: var(--silver); font-size: 0.93rem;">
+                Activate your Monthly (₹299/mo) or Yearly (₹2,499/yr) license in under 5 minutes via UPI.
+              </p>
+
+              <!-- DEVELOPER NOTE: Replace with your real UPI ID -->
+              <div class="upi-box">
+                <span>UPI ID: <strong style="color: var(--white);" id="upi-id-text">cricstream@upi</strong></span>
+                <button type="button" class="btn btn-outline btn-sm" id="copy-upi-btn">Copy UPI</button>
+              </div>
+
+              <ol class="steps-list">
+                <li>Pay <strong>₹299</strong> (1 Theme / Month) or <strong>₹2,499</strong> (All Themes / Year) via PhonePe, GPay, or Paytm.</li>
+                <li>Take a screenshot of the payment confirmation and include your login email.</li>
+                <li>Send the screenshot on WhatsApp — your dashboard themes unlock immediately!</li>
+              </ol>
+            </article>
+
+            <article class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+              <div>
+                <span class="eyebrow">Fast Streamer Helpdesk</span>
+                <h3 style="margin: 0.85rem 0 0.5rem; font-family: var(--font-display); font-size: 1.25rem;">
+                  Direct WhatsApp Support
+                </h3>
+                <p style="margin: 0; color: var(--silver); font-size: 0.93rem;">
+                  Need help adding the Browser Source in OBS, setting up your Crex URL, or unlocking your plan? Message our broadcast team directly.
+                </p>
+              </div>
+
+              <div style="display: grid; gap: 0.75rem;">
+                <a
+                  id="direct-whatsapp-support"
+                  class="btn btn-whatsapp btn-lg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="#"
+                >
+                  Chat on WhatsApp Support
+                </a>
+                <span class="form-hint" style="text-align: center;">
+                  Typically replies within 10 minutes during live match hours.
+                </span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       FULL SCREEN THEME PREVIEW MODAL (<dialog>)
+       ==================================================================== -->
+  <dialog id="fullscreen-dialog" class="dialog-wide" closedby="any" aria-labelledby="fs-dialog-title">
+    <div class="modal-header">
+      <h1 class="modal-title" id="fs-dialog-title">Scoreboard Full Screen Preview</h1>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <button type="button" class="btn btn-outline btn-sm" id="fs-native-btn">Browser Fullscreen</button>
+        <button type="button" class="modal-close" id="fs-close-btn" aria-label="Close preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="fullscreen-preview-stage" id="fs-stage">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> OBS Overlay Live Simulation</span>
+        <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--white);" id="fs-watermark">CRICSTREAM HD</span>
+      </div>
+
+      <div style="text-align: center; color: var(--silver); font-size: 0.92rem;" id="fs-crex-status">
+        Synced with Crex Feed • Ready for 1920×1080 OBS Browser Source
+      </div>
+
+      <div class="fs-overlay-bar" id="fs-overlay-bar">
+        <div class="preview-team-chip" id="fs-team1-chip" style="background: #ffffff; color: #050505;">IND • 186/3 (18.4)</div>
+        <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--white); font-weight: 700;">
+          CRR 9.96 • <span id="fs-delay-badge">0s Live</span>
+        </div>
+        <div class="preview-team-chip" id="fs-team2-chip" style="background: #27272a; color: #ffffff;">AUS • YET TO BAT</div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ====================================================================
+       TOAST NOTIFICATION REGION (Native popover="manual" + Accessible Live Region)
+       ==================================================================== -->
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notifications">
+    <div id="app-toast" class="toast toast--success" popover="manual">
+      <div class="toast-content">
+        <svg class="toast-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toast-message">Saved Successfully!</span>
+      </div>
+      <button type="button" class="toast-close" id="toast-close-btn" aria-label="Dismiss notification">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <p class="visually-hidden">Screen reader status announcements</p>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <!-- Supabase Official JS CDN & Shared Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <!-- Centralized Theme Data -->
+  <script src="themes-data.js"></script>
+
+  <script>
+    /* ========================================================================
+       CRICSTREAM PRO — Streamer Dashboard Script (Supabase Live Connected)
+       ======================================================================== */
+    (async () => {
+      const WHATSAPP_NUMBER = "919999999999"; // Replace with your WhatsApp business number (country code + number)
+
+      const DEFAULT_SETUP = {
+        crexLink: "https://crex.live/scoreboard/sample-match",
+        watermark: "CRICSTREAM HD",
+        delay: "0",
+        team1Color: "#ffffff",
+        team2Color: "#27272a",
+      };
+
+      // --- 1. Protect Dashboard Route via Active Supabase Session ---
+      if (!window.supabaseClient) {
+        window.location.replace("index.html");
+        return;
+      }
+
+      const { data: sessionData, error: sessionError } = await window.supabaseClient.auth.getSession();
+      const session = sessionData?.session;
+
+      if (sessionError || !session || !session.user) {
+        window.location.replace("index.html");
+        return;
+      }
+
+      const currentUser = session.user;
+      document.getElementById("logged-in-email").textContent = currentUser.email || "";
+      document.getElementById("dashboard-shell").style.visibility = "visible";
+
+      window.supabaseClient.auth.onAuthStateChange((_event, nextSession) => {
+        if (!nextSession) {
+          window.location.replace("index.html");
+        }
+      });
+
+      document.getElementById("logout-btn").addEventListener("click", async () => {
+        await window.supabaseClient.auth.signOut();
+        window.location.href = "index.html";
+      });
+
+      // --- 2. Render My Themes Dynamically from themes-data.js ---
+      const themesGridEl = document.getElementById("themes-grid");
+
+      function renderDashboardThemeCards() {
+        if (!themesGridEl || typeof THEMES_LIST === "undefined") return;
+
+        themesGridEl.innerHTML = THEMES_LIST.map(
+          (theme) => `
+            <article class="theme-card" data-theme-id="${theme.id}" data-theme-name="${theme.name}">
+              <div style="position: relative;">
+                ${buildThemePreviewMarkup(theme)}
+
+                <!-- Locked Overlay -->
+                <div class="theme-lock-overlay js-lock-overlay">
+                  <div class="lock-circle" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </div>
+                  <span class="lock-label">Theme Locked</span>
+                  <a class="btn btn-whatsapp btn-sm js-whatsapp-unlock" target="_blank" rel="noopener noreferrer" href="#">
+                    Unlock for ${theme.price} (WhatsApp)
+                  </a>
+                </div>
+              </div>
+
+              <div class="theme-body">
+                <div class="theme-tag-row">
+                  <span class="theme-tag">${theme.tag}</span>
+                  <span class="status-badge status-badge--locked js-status-badge">Locked</span>
+                </div>
+
+                <div>
+                  <h3 class="theme-title">${theme.name}</h3>
+                  <p class="theme-desc">${theme.description}</p>
+                </div>
+
+                <div class="theme-actions js-unlocked-actions" hidden>
+                  <button type="button" class="btn btn-primary btn-sm js-copy-obs">Copy OBS Link</button>
+                  <button type="button" class="btn btn-outline btn-sm js-open-fullscreen">Open Full Screen</button>
+                </div>
+              </div>
+            </article>
+          `
+        ).join("");
+      }
+
+      renderDashboardThemeCards();
+
+      // --- 3. Toast Notification System (Native popover="manual" + fallback) ---
+      const toastEl = document.getElementById("app-toast");
+      const toastMessageEl = document.getElementById("toast-message");
+      const toastCloseBtn = document.getElementById("toast-close-btn");
+      const srAnnouncer = document.getElementById("sr-announcer");
+      const supportsPopover = Object.hasOwn(HTMLElement.prototype, "popover");
+      let toastTimer = null;
+
+      function hideToast() {
+        clearTimeout(toastTimer);
+        if (supportsPopover && toastEl.matches(":popover-open")) {
+          toastEl.hidePopover();
+        }
+        toastEl.classList.remove("is-visible");
+      }
+
+      function showToast(message) {
+        toastMessageEl.textContent = message;
+        clearTimeout(toastTimer);
+
+        if (supportsPopover) {
+          if (!toastEl.matches(":popover-open")) {
+            toastEl.showPopover();
+          }
+        } else {
+          toastEl.classList.add("is-visible");
+        }
+
+        if (typeof window.ariaNotify === "function") {
+          window.ariaNotify(message);
+        } else {
+          srAnnouncer.textContent = "";
+          requestAnimationFrame(() => {
+            srAnnouncer.textContent = message;
+          });
+        }
+
+        toastTimer = setTimeout(() => {
+          if (!toastEl.contains(document.activeElement)) {
+            hideToast();
+          }
+        }, 3200);
+      }
+
+      toastCloseBtn.addEventListener("click", hideToast);
+      toastEl.addEventListener("focusout", () => {
+        if (!toastEl.contains(document.activeElement)) {
+          toastTimer = setTimeout(hideToast, 2000);
+        }
+      });
+
+      // --- 4. Sidebar Drawer (Mobile) & Tab Switching ---
+      const sidebar = document.getElementById("dashboard-sidebar");
+      const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+      const sidebarOpenBtn = document.getElementById("sidebar-open-btn");
+      const sidebarCloseBtn = document.getElementById("sidebar-close-btn");
+      const topbarTitle = document.getElementById("topbar-section-title");
+      const sidebarTabs = document.querySelectorAll(".sidebar-tab");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+
+      const TAB_TITLES = {
+        themes: "My Themes",
+        setup: "Match Setup",
+        subscription: "Subscription & Support",
+      };
+
+      function closeMobileSidebar() {
+        sidebar.classList.remove("is-open");
+        sidebarBackdrop.hidden = true;
+        sidebarOpenBtn.setAttribute("aria-expanded", "false");
+      }
+
+      function openMobileSidebar() {
+        sidebar.classList.add("is-open");
+        sidebarBackdrop.hidden = false;
+        sidebarOpenBtn.setAttribute("aria-expanded", "true");
+      }
+
+      sidebarOpenBtn.addEventListener("click", openMobileSidebar);
+      sidebarCloseBtn.addEventListener("click", closeMobileSidebar);
+      sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && sidebar.classList.contains("is-open")) {
+          closeMobileSidebar();
+          sidebarOpenBtn.focus();
+        }
+      });
+
+      function switchTab(tabKey) {
+        sidebarTabs.forEach((btn) => {
+          btn.setAttribute("aria-selected", String(btn.dataset.tab === tabKey));
+        });
+        tabPanels.forEach((panel) => {
+          panel.hidden = panel.id !== `panel-${tabKey}`;
+        });
+        topbarTitle.textContent = TAB_TITLES[tabKey] || "Dashboard";
+        if (window.innerWidth <= 920) {
+          closeMobileSidebar();
+        }
+      }
+
+      sidebarTabs.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // --- 5. Match Setup (Supabase user_settings Persistence + Live Preview) ---
+      const setupForm = document.getElementById("match-setup-form");
+      const saveSetupBtn = document.getElementById("save-setup-btn");
+      const crexInput = document.getElementById("crex-link");
+      const watermarkInput = document.getElementById("channel-watermark");
+      const delaySelect = document.getElementById("broadcast-delay");
+      const t1ColorInput = document.getElementById("team1-color");
+      const t2ColorInput = document.getElementById("team2-color");
+      const t1HexEl = document.getElementById("team1-color-hex");
+      const t2HexEl = document.getElementById("team2-color-hex");
+
+      let userSettingsRow = null;
+      let matchSetup = { ...DEFAULT_SETUP };
+
+      function getContrastText(hex) {
+        const clean = hex.replace("#", "");
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+        return yiq >= 150 ? "#050505" : "#ffffff";
+      }
+
+      function applyTeamChipColor(el, hex) {
+        el.style.background = hex;
+        const textColor = getContrastText(hex);
+        el.style.color = textColor;
+        el.style.textShadow = textColor === "#ffffff" ? "0 1px 3px rgba(0, 0, 0, 0.7)" : "none";
+      }
+
+      function syncSetupUI(settings) {
+        crexInput.value = settings.crexLink;
+        watermarkInput.value = settings.watermark;
+        delaySelect.value = settings.delay;
+        t1ColorInput.value = settings.team1Color;
+        t2ColorInput.value = settings.team2Color;
+        updateLivePreview(settings);
+      }
+
+      function updateLivePreview(settings) {
+        const cleanWatermark = settings.watermark.trim() || "CRICSTREAM HD";
+        const delayLabel = settings.delay === "0" ? "0s Live" : `${settings.delay}s`;
+
+        t1HexEl.textContent = settings.team1Color.toUpperCase();
+        t2HexEl.textContent = settings.team2Color.toUpperCase();
+
+        document.getElementById("live-preview-watermark").textContent = cleanWatermark;
+        document.getElementById("live-preview-delay").textContent = `DELAY: ${delayLabel}`;
+        applyTeamChipColor(document.getElementById("live-preview-t1"), settings.team1Color);
+        applyTeamChipColor(document.getElementById("live-preview-t2"), settings.team2Color);
+        document.getElementById("live-preview-url").textContent = settings.crexLink || "Not configured yet";
+
+        document.querySelectorAll(".js-preview-watermark").forEach((el) => {
+          el.textContent = cleanWatermark;
+        });
+        document.querySelectorAll(".js-t1-color").forEach((el) => {
+          el.style.background = settings.team1Color;
+        });
+      }
+
+      function readSetupForm() {
+        return {
+          crexLink: crexInput.value.trim(),
+          watermark: watermarkInput.value.trim() || DEFAULT_SETUP.watermark,
+          delay: delaySelect.value,
+          team1Color: t1ColorInput.value,
+          team2Color: t2ColorInput.value,
+        };
+      }
+
+      [crexInput, watermarkInput, delaySelect, t1ColorInput, t2ColorInput].forEach((input) => {
+        input.addEventListener("input", () => updateLivePreview(readSetupForm()));
+      });
+
+      setupForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!setupForm.reportValidity()) return;
+
+        const nextSetup = readSetupForm();
+        const originalLabel = saveSetupBtn.textContent;
+        saveSetupBtn.disabled = true;
+        saveSetupBtn.textContent = "Saving...";
+
+        try {
+          const { error } = await window.supabaseClient
+            .from("user_settings")
+            .update({
+              crex_link: nextSetup.crexLink,
+              channel_name: nextSetup.watermark,
+              broadcast_delay: Number(nextSetup.delay),
+              team1_color: nextSetup.team1Color,
+              team2_color: nextSetup.team2Color,
+            })
+            .eq("id", currentUser.id);
+
+          if (error) {
+            showToast(`Save failed: ${error.message}`);
+            return;
+          }
+
+          matchSetup = nextSetup;
+          updateLivePreview(matchSetup);
+          showToast("Saved to Cloud!");
+        } catch (err) {
+          showToast(err?.message || "Unable to save settings.");
+        } finally {
+          saveSetupBtn.disabled = false;
+          saveSetupBtn.textContent = originalLabel;
+        }
+      });
+
+      document.getElementById("reset-setup-btn").addEventListener("click", () => {
+        matchSetup = { ...DEFAULT_SETUP };
+        syncSetupUI(matchSetup);
+        showToast("Default settings loaded — click Save Settings to update cloud.");
+      });
+
+      // --- 6. Real Theme Lock / Unlock System (Supabase user_settings) ---
+      const themeCards = document.querySelectorAll(".theme-card");
+      const planBanner = document.getElementById("plan-status-banner");
+      const planLabel = document.getElementById("plan-status-label");
+      const planBadge = document.getElementById("plan-status-badge");
+
+      function buildWhatsAppUrl(message) {
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      }
+
+      function buildObsUrl(themeId) {
+        const params = new URLSearchParams({
+          theme: themeId,
+          uid: currentUser.id,
+          delay: matchSetup.delay,
+          wm: matchSetup.watermark,
+          c1: matchSetup.team1Color.replace("#", ""),
+          c2: matchSetup.team2Color.replace("#", ""),
+        });
+        const base = window.location.origin === "null" ? "https://cricstream.pro" : window.location.origin;
+        return `${base}/overlay.html?${params.toString()}`;
+      }
+
+      function parseUnlockedThemes(raw) {
+        if (Array.isArray(raw)) return raw.map((item) => String(item).trim());
+        if (typeof raw === "string" && raw.trim()) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed.map((item) => String(item).trim());
+          } catch {
+            return raw.split(",").map((s) => s.trim()).filter(Boolean);
+          }
+        }
+        return [];
+      }
+
+      function getPlanExpiryInfo(planExpiry) {
+        if (!planExpiry) {
+          return { isValid: false, daysLeft: 0, hasExpiry: false };
+        }
+
+        const datePart = String(planExpiry).slice(0, 10);
+        const now = new Date();
+        const todayStr = [
+          now.getFullYear(),
+          String(now.getMonth() + 1).padStart(2, "0"),
+          String(now.getDate()).padStart(2, "0"),
+        ].join("-");
+
+        if (/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
+          const isValid = datePart >= todayStr;
+          const [ey, em, ed] = datePart.split("-").map(Number);
+          const [ty, tm, td] = todayStr.split("-").map(Number);
+          const expiryUtc = Date.UTC(ey, em - 1, ed);
+          const todayUtc = Date.UTC(ty, tm - 1, td);
+          const daysLeft = Math.max(0, Math.round((expiryUtc - todayUtc) / 86400000));
+          return { isValid, daysLeft, hasExpiry: true };
+        }
+
+        const parsed = new Date(planExpiry);
+        if (Number.isNaN(parsed.getTime())) {
+          return { isValid: false, daysLeft: 0, hasExpiry: false };
+        }
+        const diffMs = parsed.getTime() - Date.now();
+        return {
+          isValid: diffMs >= 0,
+          daysLeft: Math.max(0, Math.ceil(diffMs / 86400000)),
+          hasExpiry: true,
+        };
+      }
+
+      function renderLicenseState(settings) {
+        const unlockedThemes = parseUnlockedThemes(settings?.unlocked_themes);
+        const expiryInfo = getPlanExpiryInfo(settings?.plan_expiry);
+        const hasAnyActiveTheme = expiryInfo.isValid && unlockedThemes.length > 0;
+
+        if (hasAnyActiveTheme) {
+          planBanner.classList.add("is-active");
+          planLabel.textContent =
+            expiryInfo.daysLeft === 0
+              ? "Active — Expires Today"
+              : `Active — ${expiryInfo.daysLeft} Day${expiryInfo.daysLeft === 1 ? "" : "s"} Left`;
+          planBadge.textContent = "Pro Active";
+          planBadge.className = "status-badge status-badge--unlocked";
+        } else if (expiryInfo.hasExpiry && !expiryInfo.isValid) {
+          planBanner.classList.remove("is-active");
+          planLabel.textContent = "Expired / Locked";
+          planBadge.textContent = "Plan Expired";
+          planBadge.className = "status-badge status-badge--locked";
+        } else {
+          planBanner.classList.remove("is-active");
+          planLabel.textContent = "Free / Locked";
+          planBadge.textContent = "Free Tier";
+          planBadge.className = "status-badge status-badge--locked";
+        }
+
+        themeCards.forEach((card) => {
+          const themeId = card.dataset.themeId;
+          const themeName = card.dataset.themeName;
+          const lockOverlay = card.querySelector(".js-lock-overlay");
+          const unlockedActions = card.querySelector(".js-unlocked-actions");
+          const statusBadge = card.querySelector(".js-status-badge");
+          const waBtn = card.querySelector(".js-whatsapp-unlock");
+
+          const isThemeUnlocked = expiryInfo.isValid && unlockedThemes.includes(themeId);
+
+          waBtn.href = buildWhatsAppUrl(
+            `Hi CRICSTREAM PRO! I want to unlock "${themeName}" (₹299/mo) for my account: ${currentUser.email}`
+          );
+
+          lockOverlay.hidden = isThemeUnlocked;
+          unlockedActions.hidden = !isThemeUnlocked;
+
+          if (isThemeUnlocked) {
+            statusBadge.textContent = "Unlocked";
+            statusBadge.className = "status-badge status-badge--unlocked js-status-badge";
+          } else {
+            statusBadge.textContent = "Locked";
+            statusBadge.className = "status-badge status-badge--locked js-status-badge";
+          }
+        });
+
+        document.getElementById("direct-whatsapp-support").href = buildWhatsAppUrl(
+          `Hi CRICSTREAM PRO Support! My registered email is ${currentUser.email}. I need help with my scoreboard setup / subscription.`
+        );
+      }
+
+      // Copy OBS Link & Open Full Screen Actions
+      async function copyText(text, successMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+        } catch {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+          showToast(successMsg);
+        }
+      }
+
+      const fsDialog = document.getElementById("fullscreen-dialog");
+      const fsStage = document.getElementById("fs-stage");
+      const fsCloseBtn = document.getElementById("fs-close-btn");
+      const fsNativeBtn = document.getElementById("fs-native-btn");
+
+      function openFullScreenPreview(themeId, themeName) {
+        const delayLabel = matchSetup.delay === "0" ? "0s Live" : `${matchSetup.delay}s Delay`;
+        document.getElementById("fs-dialog-title").textContent = `${themeName} — Full Screen Preview`;
+        document.getElementById("fs-watermark").textContent = matchSetup.watermark;
+        document.getElementById("fs-delay-badge").textContent = delayLabel;
+        applyTeamChipColor(document.getElementById("fs-team1-chip"), matchSetup.team1Color);
+        applyTeamChipColor(document.getElementById("fs-team2-chip"), matchSetup.team2Color);
+        document.getElementById("fs-crex-status").textContent =
+          `Crex Feed: ${matchSetup.crexLink || "Demo Feed"} • Ready for OBS`;
+
+        fsDialog.showModal();
+      }
+
+      fsCloseBtn.addEventListener("click", () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+        fsDialog.close();
+      });
+
+      fsNativeBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement && fsStage.requestFullscreen) {
+          fsStage.requestFullscreen().catch(() => {});
+        } else if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      fsDialog.addEventListener("close", () => {
+        fsDialog.returnValue = "";
+      });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        fsDialog.addEventListener("click", (event) => {
+          if (event.target !== fsDialog) return;
+          const rect = fsDialog.getBoundingClientRect();
+          const inside =
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width;
+          if (!inside) fsDialog.close();
+        });
+      }
+
+      themeCards.forEach((card) => {
+        const themeId = card.dataset.themeId;
+        const themeName = card.dataset.themeName;
+
+        card.querySelector(".js-copy-obs").addEventListener("click", () => {
+          const obsUrl = buildObsUrl(themeId);
+          copyText(obsUrl, `OBS Link copied for ${themeName}!`);
+        });
+
+        card.querySelector(".js-open-fullscreen").addEventListener("click", () => {
+          openFullScreenPreview(themeId, themeName);
+        });
+      });
+
+      document.getElementById("copy-upi-btn").addEventListener("click", () => {
+        const upi = document.getElementById("upi-id-text").textContent.trim();
+        copyText(upi, `UPI ID (${upi}) copied!`);
+      });
+
+      // --- 7. Fetch Logged-In User's `user_settings` Row from Supabase ---
+      try {
+        await ensureUserSettingsRow(currentUser);
+        const { data, error } = await window.supabaseClient
+          .from("user_settings")
+          .select("*")
+          .eq("id", currentUser.id)
+          .maybeSingle();
+
+        if (error) {
+          console.error("Failed to fetch user_settings:", error);
+          showToast("Could not load cloud settings.");
+        } else {
+          userSettingsRow = data;
+        }
+      } catch (err) {
+        console.error("Error ensuring/fetching user_settings:", err);
+      }
+
+      matchSetup = {
+        crexLink: userSettingsRow?.crex_link || DEFAULT_SETUP.crexLink,
+        watermark: userSettingsRow?.channel_name || DEFAULT_SETUP.watermark,
+        delay:
+          userSettingsRow?.broadcast_delay !== null && userSettingsRow?.broadcast_delay !== undefined
+            ? String(userSettingsRow.broadcast_delay)
+            : DEFAULT_SETUP.delay,
+        team1Color: userSettingsRow?.team1_color || DEFAULT_SETUP.team1Color,
+        team2Color: userSettingsRow?.team2_color || DEFAULT_SETUP.team2Color,
+      };
+
+      syncSetupUI(matchSetup);
+      renderLicenseState(userSettingsRow);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>CRICSTREAM PRO — Pro TV-Style Cricket Scoreboards for YouTube Streamers</title>
+  <meta name="description" content="Launch Pro TV-Style Cricket Scoreboards in 1 Click. No Python, No CMD, No Software Install — Just Paste Your Crex Link & Go Live on OBS.">
+
+  <!-- Optional Google Fonts (gracefully falls back to system fonts when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="broadcast-grid-bg" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       SUBTLE CRICKET BACKGROUND ANIMATIONS (60 FPS, Compositor-Only)
+       ==================================================================== -->
+  <div class="cricket-bg-stage" aria-hidden="true">
+    <svg class="cricket-trajectory-svg" viewBox="0 0 1440 420" fill="none">
+      <path
+        class="cricket-trajectory-arc"
+        d="M -40 360 Q 480 30 1480 260"
+        stroke="url(#arcFade)"
+        stroke-width="2"
+      />
+      <defs>
+        <linearGradient id="arcFade" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="35%" stop-color="#ffffff" stop-opacity="0.9" />
+          <stop offset="70%" stop-color="#ffffff" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Floating Cricket Ball Silhouette 1 -->
+    <svg class="cricket-float cricket-float--ball-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="32" cy="32" r="24" />
+      <path d="M18 14 Q32 32 18 50" stroke-dasharray="3 3" />
+      <path d="M46 14 Q32 32 46 50" stroke-dasharray="3 3" />
+    </svg>
+
+    <!-- Floating Crossed Bats Silhouette 1 -->
+    <svg class="cricket-float cricket-float--bats-1" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-32 48 48)">
+        <rect x="42" y="10" width="12" height="50" rx="4" />
+        <line x1="48" y1="60" x2="48" y2="84" stroke-width="3.5" />
+      </g>
+      <g transform="rotate(32 48 48)">
+        <rect x="42" y="10" width="12" height="50" rx="4" />
+        <line x1="48" y1="60" x2="48" y2="84" stroke-width="3.5" />
+      </g>
+    </svg>
+
+    <!-- Floating Cricket Ball Silhouette 2 -->
+    <svg class="cricket-float cricket-float--ball-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="32" cy="32" r="22" />
+      <path d="M16 20 Q32 32 48 20" stroke-dasharray="3 3" />
+      <path d="M16 44 Q32 32 48 44" stroke-dasharray="3 3" />
+    </svg>
+
+    <!-- Floating Crossed Bats Silhouette 2 -->
+    <svg class="cricket-float cricket-float--bats-2" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <g transform="rotate(-26 48 48)">
+        <rect x="43" y="14" width="10" height="46" rx="3.5" />
+        <line x1="48" y1="60" x2="48" y2="80" stroke-width="3" />
+      </g>
+      <g transform="rotate(26 48 48)">
+        <rect x="43" y="14" width="10" height="46" rx="3.5" />
+        <line x1="48" y1="60" x2="48" y2="80" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ====================================================================
+       NAVBAR — Animated Cricket Bat & Ball Logo + Monochrome Controls
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <!-- BRAND LOGO / NAME (Easy to edit) -->
+      <a class="brand-logo" href="index.html" aria-label="CricStream Pro Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="cricket-logo-svg" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Cricket Bat (swings subtly on hover) -->
+            <g class="cricket-bat-group">
+              <path d="M6.2 19.5 L14.8 10.9 L17.9 14 L9.3 22.6 Z" fill="currentColor" fill-opacity="0.18" />
+              <line x1="16.4" y1="12.4" x2="20.2" y2="8.6" stroke-width="2.2" />
+              <line x1="5.2" y1="23.6" x2="7.7" y2="21.1" stroke-width="2" />
+            </g>
+            <!-- Cricket Ball (seam gently rotates) -->
+            <g class="cricket-ball-group">
+              <circle cx="20.5" cy="9.5" r="4.2" fill="#050505" stroke="currentColor" stroke-width="1.6" />
+              <path d="M18.2 6.8 Q20.5 9.5 18.2 12.2" stroke-width="1.1" stroke-dasharray="1.3 1.2" />
+              <path d="M22.8 6.8 Q20.5 9.5 22.8 12.2" stroke-width="1.1" stroke-dasharray="1.3 1.2" />
+            </g>
+          </svg>
+        </span>
+        <span>CRICSTREAM</span>
+        <span class="brand-pro">PRO</span>
+      </a>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav-menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-collapse" id="primary-nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="themes.html">Themes</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-primary" data-open-auth="login">
+            Login / Sign Up
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal-on-scroll">
+          <span class="eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            Live Cricket Broadcast Suite • OBS Ready
+          </span>
+
+          <h1 class="hero-title">
+            Launch Pro TV-Style <span class="text-gradient-silver">Cricket Scoreboards</span> in 1 Click
+          </h1>
+
+          <p class="hero-subtitle">
+            No Python, No CMD, No Software Install — Just Paste Your Crex Link &amp; Go Live on OBS
+          </p>
+
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-primary btn-lg" data-open-auth="signup">
+              Get Started Free
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <a href="themes.html" class="btn btn-outline btn-lg">
+              Explore Themes
+            </a>
+          </div>
+
+          <div class="hero-trust" aria-label="Highlights">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              60 FPS Browser Source
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Works in OBS &amp; PRISM Live
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Zero Coding Needed
+            </span>
+          </div>
+        </div>
+
+        <!-- Clean Placeholder Frame for YouTube Demo Video -->
+        <div class="video-stage reveal-on-scroll" aria-label="Demo Video Frame">
+          <div class="video-stage-bar">
+            <span class="window-dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span>OBS-SCOREBOARD-DEMO.MP4</span>
+            <span style="color: var(--white); font-weight: 700;">1080p60</span>
+          </div>
+
+          <!-- DEVELOPER NOTE: Replace .video-placeholder-content with your YouTube <iframe> embed when ready -->
+          <div class="video-frame" id="demo-video-frame">
+            <div class="video-placeholder-content">
+              <button
+                type="button"
+                class="yt-play-btn"
+                id="demo-play-btn"
+                aria-label="Play YouTube Demo Video Placeholder"
+              >
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="8 5 19 12 8 19 8 5"></polygon>
+                </svg>
+              </button>
+              <div class="video-placeholder-label">Watch 60-Second OBS Setup Demo</div>
+              <div class="video-placeholder-hint">YouTube Demo Video Placeholder — Click to preview embed slot</div>
+            </div>
+
+            <div class="hero-broadcast-hud" aria-hidden="true">
+              <span class="hud-team">
+                <span class="hud-pill">IND</span>
+                <span>vs AUS</span>
+              </span>
+              <span class="hud-score">186/3 (18.4)</span>
+              <span style="color: var(--silver);">CRR 9.96</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FEATURES GRID
+         ==================================================================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="eyebrow">Built For Cricket Streamers</span>
+          <h2 class="section-title">Everything You Need For a <span class="text-gradient-silver">TV-Grade Stream</span></h2>
+          <p class="section-subtitle">
+            Engineered specifically for YouTube cricket live streamers who want studio-level overlays in under 30 seconds.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal-on-scroll">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3>60 FPS Broadcast UI</h3>
+            <p>Butter-smooth hardware-accelerated animations, crisp typography, and boundary/wicket highlights with zero OBS lag.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                <path d="M16 16h5v5"></path>
+              </svg>
+            </div>
+            <h3>Live Crex Auto-Sync</h3>
+            <p>Just paste your Crex live match URL. Runs, wickets, overs, batters, bowlers, and run rates sync automatically in real time.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Clickable Playing XI &amp; Scorecard</h3>
+            <p>Show full batting &amp; bowling scorecards or Playing XI lineups directly on screen during innings breaks and toss.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M3 9h18"></path>
+                <path d="M9 21V9"></path>
+              </svg>
+            </div>
+            <h3>5-Tab Match Info Hub</h3>
+            <p>Switch cleanly between Live Ticker, Full Scorecard, Playing XI, Points Table, and Match Info from one compact hub.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <h3>Points Table &amp; Top 10 Stats</h3>
+            <p>Keep viewers engaged between overs with live tournament standings, NRR, Orange Cap, and Purple Cap leaderboards.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Broadcast Delay 0s–60s</h3>
+            <p>Sync your scoreboard perfectly with TV or OTT video latency using built-in delay presets from 0s Live up to 60s.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PRO SCOREBOARD THEMES SECTION (First 3 Dynamic from themes-data.js)
+         ==================================================================== -->
+    <section class="section" id="themes">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="eyebrow">Broadcast Overlays</span>
+          <h2 class="section-title">Pro Scoreboard <span class="text-gradient-silver">Themes</span></h2>
+          <p class="section-subtitle">
+            Pick a broadcast look that matches your channel. Customize team colors, channel watermark, and OBS link in one click.
+          </p>
+        </div>
+
+        <!-- Dynamically populated with the first 3 themes from themes-data.js -->
+        <div class="themes-grid" id="featured-themes-grid"></div>
+
+        <!-- Centered More Themes Button -->
+        <div class="more-themes-wrap reveal-on-scroll">
+          <a href="themes.html" class="btn btn-primary btn-lg more-themes-btn">
+            More Themes <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PRICING SECTION (2 CARDS)
+         ==================================================================== -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="eyebrow">Simple Streamer Pricing</span>
+          <h2 class="section-title">Go Live Today, <span class="text-gradient-silver">Scale Your Channel</span></h2>
+          <p class="section-subtitle">
+            Create your free account first, preview the dashboard, and unlock your broadcast license anytime.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Monthly Plan -->
+          <article class="pricing-card reveal-on-scroll">
+            <h3 class="plan-name">Monthly Plan</h3>
+            <div class="plan-price">
+              <span class="plan-amount">₹299</span>
+              <span class="plan-period">/ month</span>
+            </div>
+            <p class="plan-desc">Perfect for solo cricket streamers covering a series or weekend league.</p>
+
+            <ul class="plan-features">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                1 Theme Unlock
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Unlimited Matches
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                OBS Link (Instant Browser Source)
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                WhatsApp Support
+              </li>
+            </ul>
+
+            <button type="button" class="btn btn-outline btn-lg" data-open-auth="signup">
+              Start Monthly — ₹299/mo
+            </button>
+          </article>
+
+          <!-- Yearly Plan -->
+          <article class="pricing-card pricing-card--featured reveal-on-scroll">
+            <span class="best-value-badge">Best Value</span>
+            <h3 class="plan-name">Yearly Plan</h3>
+            <div class="plan-price">
+              <span class="plan-amount">₹2,499</span>
+              <span class="plan-period">/ year</span>
+            </div>
+            <p class="plan-desc">Built for full-time YouTube channels streaming IPL, ICC, and international tours.</p>
+
+            <ul class="plan-features">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                All Themes Unlocked
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Priority Support (Fast WhatsApp Setup)
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Unlimited Matches &amp; Custom Colors
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Save ₹1,089 vs Monthly Billing
+              </li>
+            </ul>
+
+            <button type="button" class="btn btn-primary btn-lg" data-open-auth="signup">
+              Unlock Best Value — ₹2,499/yr
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--white); font-family: var(--font-display);">CRICSTREAM PRO</strong>
+        <span> — Cloud Cricket Scoreboard SaaS for YouTube Streamers.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="themes.html">All Themes</a>
+        <a href="#pricing">Pricing</a>
+        <a href="dashboard.html">Streamer Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       LOGIN / SIGN UP MODAL (Native <dialog> with light-dismiss)
+       ==================================================================== -->
+  <dialog id="auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+    <div class="modal-header">
+      <h1 class="modal-title" id="auth-dialog-title">Welcome to CRICSTREAM PRO</h1>
+      <button type="button" class="modal-close" id="auth-close-btn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="auth-tab" role="tab" id="tab-login" aria-selected="true" data-auth-mode="login">
+          Login
+        </button>
+        <button type="button" class="auth-tab" role="tab" id="tab-signup" aria-selected="false" data-auth-mode="signup">
+          Sign Up
+        </button>
+      </div>
+
+      <form id="auth-form" class="form-stack">
+        <div class="form-group">
+          <label class="form-label" for="auth-email">Email Address</label>
+          <input
+            class="form-control"
+            type="email"
+            id="auth-email"
+            name="email"
+            placeholder="you@youtubechannel.com"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+            autofocus
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="auth-password">Password</label>
+          <div class="password-wrap">
+            <input
+              class="form-control"
+              type="password"
+              id="auth-password"
+              name="password"
+              placeholder="Minimum 6 characters"
+              autocomplete="current-password"
+              minlength="6"
+              enterkeyhint="done"
+              required
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              id="toggle-password-btn"
+              aria-pressed="false"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+          </div>
+          <span class="form-hint" id="auth-mode-hint">Secure cloud authentication powered by Supabase.</span>
+        </div>
+
+        <div
+          id="auth-feedback"
+          role="alert"
+          aria-live="polite"
+          hidden
+          style="padding: 0.75rem 0.9rem; border-radius: 0.5rem; font-size: 0.88rem; font-weight: 500; border: 1px solid rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.12); color: #fecaca;"
+        ></div>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="auth-submit-btn">
+          Login to Dashboard
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Supabase Official JS CDN & Shared Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <!-- Centralized Theme Data -->
+  <script src="themes-data.js"></script>
+
+  <script>
+    /* ========================================================================
+       CRICSTREAM PRO — Landing Page, Dynamic Featured Themes & Supabase Auth
+       ======================================================================== */
+    (() => {
+
+      // --- Render First 3 Featured Themes from themes-data.js ---
+      const featuredGrid = document.getElementById("featured-themes-grid");
+      if (featuredGrid && Array.isArray(window.THEMES_LIST || THEMES_LIST)) {
+        const featured = THEMES_LIST.slice(0, 3);
+        featuredGrid.innerHTML = featured
+          .map(
+            (theme) => `
+              <article class="theme-card reveal-on-scroll">
+                ${buildThemePreviewMarkup(theme)}
+                <div class="theme-body">
+                  <div class="theme-tag-row">
+                    <span class="theme-tag">${theme.tag}</span>
+                    <span class="theme-price">${theme.price}</span>
+                  </div>
+                  <div>
+                    <h3 class="theme-title">${theme.name}</h3>
+                    <p class="theme-desc">${theme.description}</p>
+                  </div>
+                  <button type="button" class="btn btn-outline" data-open-auth="signup">
+                    Try in Dashboard
+                  </button>
+                </div>
+              </article>
+            `
+          )
+          .join("");
+      }
+
+      // --- Scroll Fade-In Animations (respects prefers-reduced-motion) ---
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealEls = document.querySelectorAll(".reveal-on-scroll");
+
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("reveal-ready");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-revealed"));
+      }
+
+      // --- Mobile Navigation Toggle ---
+      const menuBtn = document.getElementById("mobile-menu-toggle");
+      const navMenu = document.getElementById("primary-nav-menu");
+
+      function syncNavForViewport() {
+        if (window.innerWidth > 820) {
+          navMenu.hidden = false;
+          menuBtn.setAttribute("aria-expanded", "false");
+        } else if (menuBtn.getAttribute("aria-expanded") !== "true") {
+          navMenu.hidden = true;
+        }
+      }
+
+      menuBtn.addEventListener("click", () => {
+        const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+        menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        navMenu.hidden = isOpen;
+      });
+
+      navMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth <= 820) {
+            menuBtn.setAttribute("aria-expanded", "false");
+            navMenu.hidden = true;
+          }
+        });
+      });
+
+      window.addEventListener("resize", syncNavForViewport);
+      syncNavForViewport();
+
+      // --- YouTube Demo Video Placeholder Interaction ---
+      const demoPlayBtn = document.getElementById("demo-play-btn");
+      const demoFrame = document.getElementById("demo-video-frame");
+      if (demoPlayBtn && demoFrame) {
+        demoPlayBtn.addEventListener("click", () => {
+          demoFrame.innerHTML = `
+            <div class="video-placeholder-content">
+              <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Demo Preview Slot</span>
+              <div class="video-placeholder-label">Drop Your YouTube Embed URL Here</div>
+              <div class="video-placeholder-hint">
+                In <code>index.html</code>, replace this placeholder with your YouTube <code>&lt;iframe&gt;</code> embed code.
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="demo-open-signup">
+                Launch Free Dashboard Now
+              </button>
+            </div>
+          `;
+          const quickSignup = document.getElementById("demo-open-signup");
+          if (quickSignup) {
+            quickSignup.addEventListener("click", () => openAuthModal("signup"));
+          }
+        });
+      }
+
+      // --- Auth Modal (<dialog>) Logic ---
+      const authDialog = document.getElementById("auth-dialog");
+      const authCloseBtn = document.getElementById("auth-close-btn");
+      const authForm = document.getElementById("auth-form");
+      const authTitle = document.getElementById("auth-dialog-title");
+      const authSubmitBtn = document.getElementById("auth-submit-btn");
+      const authPasswordInput = document.getElementById("auth-password");
+      const togglePasswordBtn = document.getElementById("toggle-password-btn");
+      const authFeedback = document.getElementById("auth-feedback");
+      const authTabs = document.querySelectorAll("[data-auth-mode]");
+      let currentAuthMode = "login";
+
+      function showAuthFeedback(message, isSuccess = false) {
+        authFeedback.textContent = message;
+        authFeedback.hidden = false;
+        if (isSuccess) {
+          authFeedback.style.borderColor = "rgba(34, 197, 94, 0.5)";
+          authFeedback.style.background = "rgba(34, 197, 94, 0.14)";
+          authFeedback.style.color = "#bbf7d0";
+        } else {
+          authFeedback.style.borderColor = "rgba(239, 68, 68, 0.45)";
+          authFeedback.style.background = "rgba(239, 68, 68, 0.12)";
+          authFeedback.style.color = "#fecaca";
+        }
+      }
+
+      function clearAuthFeedback() {
+        authFeedback.textContent = "";
+        authFeedback.hidden = true;
+      }
+
+      function setAuthMode(mode) {
+        currentAuthMode = mode === "signup" ? "signup" : "login";
+        clearAuthFeedback();
+        authTabs.forEach((tab) => {
+          const isSelected = tab.dataset.authMode === currentAuthMode;
+          tab.setAttribute("aria-selected", String(isSelected));
+        });
+
+        if (currentAuthMode === "signup") {
+          authTitle.textContent = "Create Your Streamer Account";
+          authSubmitBtn.textContent = "Create Account & Open Dashboard";
+          authPasswordInput.setAttribute("autocomplete", "new-password");
+        } else {
+          authTitle.textContent = "Login to CRICSTREAM PRO";
+          authSubmitBtn.textContent = "Login to Dashboard";
+          authPasswordInput.setAttribute("autocomplete", "current-password");
+        }
+      }
+
+      function openAuthModal(mode = "login") {
+        setAuthMode(mode);
+        if (!authDialog.open) {
+          authDialog.showModal();
+        }
+      }
+
+      document.addEventListener("click", (event) => {
+        const trigger = event.target.closest("[data-open-auth]");
+        if (trigger) {
+          openAuthModal(trigger.dataset.openAuth || "login");
+        }
+      });
+
+      authTabs.forEach((tab) => {
+        tab.addEventListener("click", () => setAuthMode(tab.dataset.authMode));
+      });
+
+      authCloseBtn.addEventListener("click", () => {
+        authDialog.close();
+      });
+
+      authDialog.addEventListener("close", () => {
+        authDialog.returnValue = "";
+        clearAuthFeedback();
+      });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        authDialog.addEventListener("click", (event) => {
+          if (event.target !== authDialog) return;
+          const rect = authDialog.getBoundingClientRect();
+          const inside =
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width;
+          if (!inside) authDialog.close();
+        });
+      }
+
+      togglePasswordBtn.addEventListener("click", () => {
+        const isHidden = authPasswordInput.type === "password";
+        authPasswordInput.type = isHidden ? "text" : "password";
+        togglePasswordBtn.setAttribute("aria-pressed", String(isHidden));
+        togglePasswordBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        togglePasswordBtn.textContent = isHidden ? "Hide" : "Show";
+      });
+
+      authForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!authForm.reportValidity()) return;
+
+        if (!window.supabaseClient) {
+          showAuthFeedback("Authentication service is unavailable. Please refresh and try again.");
+          return;
+        }
+
+        const email = document.getElementById("auth-email").value.trim();
+        const password = authPasswordInput.value;
+        const originalBtnText = authSubmitBtn.textContent;
+
+        clearAuthFeedback();
+        authSubmitBtn.disabled = true;
+        authSubmitBtn.textContent = currentAuthMode === "signup" ? "Creating Account..." : "Logging in...";
+
+        try {
+          if (currentAuthMode === "signup") {
+            const { data, error } = await window.supabaseClient.auth.signUp({ email, password });
+
+            if (error) {
+              const msg = error.message || "Unable to create account.";
+              showAuthFeedback(
+                /already registered|already exists/i.test(msg)
+                  ? "An account with this email already exists. Please switch to Login."
+                  : msg
+              );
+              return;
+            }
+
+            // Supabase returns an empty identities array when email already exists and confirmation is enabled
+            if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+              showAuthFeedback("An account with this email already exists. Please switch to Login.");
+              return;
+            }
+
+            if (data.session && data.user) {
+              await ensureUserSettingsRow(data.user);
+              window.location.href = "dashboard.html";
+              return;
+            }
+
+            showAuthFeedback(
+              "Account created! Please check your email inbox to confirm your address, then log in.",
+              true
+            );
+          } else {
+            const { data, error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
+
+            if (error) {
+              showAuthFeedback(error.message || "Invalid email or password.");
+              return;
+            }
+
+            if (data.session && data.user) {
+              await ensureUserSettingsRow(data.user);
+              window.location.href = "dashboard.html";
+              return;
+            }
+
+            showAuthFeedback("Login succeeded, but no active session was returned.");
+          }
+        } catch (err) {
+          showAuthFeedback(err?.message || "Something went wrong. Please try again.");
+        } finally {
+          authSubmitBtn.disabled = false;
+          authSubmitBtn.textContent = originalBtnText;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>All Scoreboard Themes — CRICSTREAM PRO</title>
+  <meta name="description" content="Browse all CRICSTREAM PRO TV-style cricket scoreboard overlays for OBS and YouTube Live.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="broadcast-grid-bg" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       SUBTLE CRICKET BACKGROUND ANIMATIONS
+       ==================================================================== -->
+  <div class="cricket-bg-stage" aria-hidden="true">
+    <svg class="cricket-trajectory-svg" viewBox="0 0 1440 420" fill="none">
+      <path
+        class="cricket-trajectory-arc"
+        d="M -40 360 Q 480 30 1480 260"
+        stroke="url(#arcFadeThemes)"
+        stroke-width="2"
+      />
+      <defs>
+        <linearGradient id="arcFadeThemes" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="35%" stop-color="#ffffff" stop-opacity="0.9" />
+          <stop offset="70%" stop-color="#ffffff" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <svg class="cricket-float cricket-float--ball-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="32" cy="32" r="24" />
+      <path d="M18 14 Q32 32 18 50" stroke-dasharray="3 3" />
+      <path d="M46 14 Q32 32 46 50" stroke-dasharray="3 3" />
+    </svg>
+
+    <svg class="cricket-float cricket-float--bats-1" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <g transform="rotate(-32 48 48)">
+        <rect x="42" y="10" width="12" height="50" rx="4" />
+        <line x1="48" y1="60" x2="48" y2="84" stroke-width="3.5" />
+      </g>
+      <g transform="rotate(32 48 48)">
+        <rect x="42" y="10" width="12" height="50" rx="4" />
+        <line x1="48" y1="60" x2="48" y2="84" stroke-width="3.5" />
+      </g>
+    </svg>
+
+    <svg class="cricket-float cricket-float--ball-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="32" cy="32" r="22" />
+      <path d="M16 20 Q32 32 48 20" stroke-dasharray="3 3" />
+      <path d="M16 44 Q32 32 48 44" stroke-dasharray="3 3" />
+    </svg>
+  </div>
+
+  <!-- ====================================================================
+       NAVBAR (Exact Monochrome Match + Animated Cricket Logo)
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand-logo" href="index.html" aria-label="CricStream Pro Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="cricket-logo-svg" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <g class="cricket-bat-group">
+              <path d="M6.2 19.5 L14.8 10.9 L17.9 14 L9.3 22.6 Z" fill="currentColor" fill-opacity="0.18" />
+              <line x1="16.4" y1="12.4" x2="20.2" y2="8.6" stroke-width="2.2" />
+              <line x1="5.2" y1="23.6" x2="7.7" y2="21.1" stroke-width="2" />
+            </g>
+            <g class="cricket-ball-group">
+              <circle cx="20.5" cy="9.5" r="4.2" fill="#050505" stroke="currentColor" stroke-width="1.6" />
+              <path d="M18.2 6.8 Q20.5 9.5 18.2 12.2" stroke-width="1.1" stroke-dasharray="1.3 1.2" />
+              <path d="M22.8 6.8 Q20.5 9.5 22.8 12.2" stroke-width="1.1" stroke-dasharray="1.3 1.2" />
+            </g>
+          </svg>
+        </span>
+        <span>CRICSTREAM</span>
+        <span class="brand-pro">PRO</span>
+      </a>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav-menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-collapse" id="primary-nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html" aria-current="page">Themes</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-primary" data-open-auth="login">
+            Login / Sign Up
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         ALL THEMES CATALOG SECTION
+         ==================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            Complete Overlay Library
+          </span>
+          <h1 class="section-title">All Broadcast <span class="text-gradient-silver">Scoreboard Themes</span></h1>
+          <p class="section-subtitle">
+            Every overlay works out-of-the-box with OBS Browser Source, Crex auto-sync, custom team colors, and 0s–60s stream delay.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-bar reveal-on-scroll" role="group" aria-label="Filter themes by category">
+          <button type="button" class="filter-pill" data-category="All" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-category="T20" aria-pressed="false">T20</button>
+          <button type="button" class="filter-pill" data-category="ODI" aria-pressed="false">ODI</button>
+          <button type="button" class="filter-pill" data-category="Minimal" aria-pressed="false">Minimal</button>
+          <button type="button" class="filter-pill" data-category="Pro" aria-pressed="false">Pro</button>
+        </div>
+
+        <!-- 3-Column Responsive Grid (populated from themes-data.js) -->
+        <div class="themes-grid" id="all-themes-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--white); font-family: var(--font-display);">CRICSTREAM PRO</strong>
+        <span> — Cloud Cricket Scoreboard SaaS for YouTube Streamers.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="dashboard.html">Streamer Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       LOGIN / SIGN UP MODAL
+       ==================================================================== -->
+  <dialog id="auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+    <div class="modal-header">
+      <h1 class="modal-title" id="auth-dialog-title">Welcome to CRICSTREAM PRO</h1>
+      <button type="button" class="modal-close" id="auth-close-btn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="auth-tab" role="tab" id="tab-login" aria-selected="true" data-auth-mode="login">
+          Login
+        </button>
+        <button type="button" class="auth-tab" role="tab" id="tab-signup" aria-selected="false" data-auth-mode="signup">
+          Sign Up
+        </button>
+      </div>
+
+      <form id="auth-form" class="form-stack">
+        <div class="form-group">
+          <label class="form-label" for="auth-email">Email Address</label>
+          <input
+            class="form-control"
+            type="email"
+            id="auth-email"
+            name="email"
+            placeholder="you@youtubechannel.com"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+            autofocus
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="auth-password">Password</label>
+          <div class="password-wrap">
+            <input
+              class="form-control"
+              type="password"
+              id="auth-password"
+              name="password"
+              placeholder="Minimum 6 characters"
+              autocomplete="current-password"
+              minlength="6"
+              enterkeyhint="done"
+              required
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              id="toggle-password-btn"
+              aria-pressed="false"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+          </div>
+          <span class="form-hint">Secure cloud authentication powered by Supabase.</span>
+        </div>
+
+        <div
+          id="auth-feedback"
+          role="alert"
+          aria-live="polite"
+          hidden
+          style="padding: 0.75rem 0.9rem; border-radius: 0.5rem; font-size: 0.88rem; font-weight: 500; border: 1px solid rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.12); color: #fecaca;"
+        ></div>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="auth-submit-btn">
+          Login to Dashboard
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Supabase Official JS CDN & Shared Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <!-- Centralized Theme Data -->
+  <script src="themes-data.js"></script>
+
+  <script>
+    /* ========================================================================
+       CRICSTREAM PRO — All Themes Catalog Page Script
+       ======================================================================== */
+    (() => {
+      const WHATSAPP_NUMBER = "919999999999"; // Replace with your WhatsApp business number
+
+      const gridEl = document.getElementById("all-themes-grid");
+      const filterPills = document.querySelectorAll(".filter-pill");
+      let activeCategory = "All";
+
+      function buildWhatsAppUnlockLink(theme) {
+        const msg = `Hi CRICSTREAM PRO! I want to unlock the "${theme.name}" (${theme.price}) scoreboard theme.`;
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      }
+
+      function matchesCategory(theme, category) {
+        if (category === "All") return true;
+        if (theme.category === category) return true;
+        return Array.isArray(theme.tags) && theme.tags.includes(category);
+      }
+
+      function renderThemes(category) {
+        const filtered = THEMES_LIST.filter((t) => matchesCategory(t, category));
+        if (!filtered.length) {
+          gridEl.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--silver);">No themes found in this category yet.</p>`;
+          return;
+        }
+
+        gridEl.innerHTML = filtered
+          .map(
+            (theme) => `
+              <article class="theme-card">
+                ${buildThemePreviewMarkup(theme)}
+                <div class="theme-body">
+                  <div class="theme-tag-row">
+                    <span class="theme-tag">${theme.tag}</span>
+                    <span class="theme-price">${theme.price}</span>
+                  </div>
+                  <div>
+                    <h2 class="theme-title">${theme.name}</h2>
+                    <p class="theme-desc">${theme.description}</p>
+                  </div>
+                  <div class="theme-actions">
+                    <button type="button" class="btn btn-outline btn-sm js-try-dashboard">
+                      Try in Dashboard
+                    </button>
+                    <a
+                      class="btn btn-primary btn-sm"
+                      href="${buildWhatsAppUnlockLink(theme)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Unlock
+                    </a>
+                  </div>
+                </div>
+              </article>
+            `
+          )
+          .join("");
+      }
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          activeCategory = pill.dataset.category;
+          filterPills.forEach((btn) => {
+            btn.setAttribute("aria-pressed", String(btn === pill));
+          });
+          renderThemes(activeCategory);
+        });
+      });
+
+      renderThemes("All");
+
+      // Scroll Fade-In Animations
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealEls = document.querySelectorAll(".reveal-on-scroll");
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("reveal-ready");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-revealed"));
+      }
+
+      // Mobile Navigation Toggle
+      const menuBtn = document.getElementById("mobile-menu-toggle");
+      const navMenu = document.getElementById("primary-nav-menu");
+
+      function syncNavForViewport() {
+        if (window.innerWidth > 820) {
+          navMenu.hidden = false;
+          menuBtn.setAttribute("aria-expanded", "false");
+        } else if (menuBtn.getAttribute("aria-expanded") !== "true") {
+          navMenu.hidden = true;
+        }
+      }
+
+      menuBtn.addEventListener("click", () => {
+        const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+        menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        navMenu.hidden = isOpen;
+      });
+
+      window.addEventListener("resize", syncNavForViewport);
+      syncNavForViewport();
+
+      // Auth Modal + Try in Dashboard routing
+      const authDialog = document.getElementById("auth-dialog");
+      const authCloseBtn = document.getElementById("auth-close-btn");
+      const authForm = document.getElementById("auth-form");
+      const authTitle = document.getElementById("auth-dialog-title");
+      const authSubmitBtn = document.getElementById("auth-submit-btn");
+      const authPasswordInput = document.getElementById("auth-password");
+      const togglePasswordBtn = document.getElementById("toggle-password-btn");
+      const authFeedback = document.getElementById("auth-feedback");
+      const authTabs = document.querySelectorAll("[data-auth-mode]");
+      let currentAuthMode = "login";
+
+      function showAuthFeedback(message, isSuccess = false) {
+        authFeedback.textContent = message;
+        authFeedback.hidden = false;
+        if (isSuccess) {
+          authFeedback.style.borderColor = "rgba(34, 197, 94, 0.5)";
+          authFeedback.style.background = "rgba(34, 197, 94, 0.14)";
+          authFeedback.style.color = "#bbf7d0";
+        } else {
+          authFeedback.style.borderColor = "rgba(239, 68, 68, 0.45)";
+          authFeedback.style.background = "rgba(239, 68, 68, 0.12)";
+          authFeedback.style.color = "#fecaca";
+        }
+      }
+
+      function clearAuthFeedback() {
+        authFeedback.textContent = "";
+        authFeedback.hidden = true;
+      }
+
+      function setAuthMode(mode) {
+        currentAuthMode = mode === "signup" ? "signup" : "login";
+        clearAuthFeedback();
+        authTabs.forEach((tab) => {
+          tab.setAttribute("aria-selected", String(tab.dataset.authMode === currentAuthMode));
+        });
+        if (currentAuthMode === "signup") {
+          authTitle.textContent = "Create Your Streamer Account";
+          authSubmitBtn.textContent = "Create Account & Open Dashboard";
+          authPasswordInput.setAttribute("autocomplete", "new-password");
+        } else {
+          authTitle.textContent = "Login to CRICSTREAM PRO";
+          authSubmitBtn.textContent = "Login to Dashboard";
+          authPasswordInput.setAttribute("autocomplete", "current-password");
+        }
+      }
+
+      function openAuthModal(mode = "login") {
+        setAuthMode(mode);
+        if (!authDialog.open) authDialog.showModal();
+      }
+
+      document.addEventListener("click", async (event) => {
+        const authTrigger = event.target.closest("[data-open-auth]");
+        if (authTrigger) {
+          openAuthModal(authTrigger.dataset.openAuth || "login");
+          return;
+        }
+
+        if (event.target.closest(".js-try-dashboard")) {
+          if (window.supabaseClient) {
+            const { data } = await window.supabaseClient.auth.getSession();
+            if (data?.session) {
+              window.location.href = "dashboard.html";
+              return;
+            }
+          }
+          openAuthModal("signup");
+        }
+      });
+
+      authTabs.forEach((tab) => {
+        tab.addEventListener("click", () => setAuthMode(tab.dataset.authMode));
+      });
+
+      authCloseBtn.addEventListener("click", () => authDialog.close());
+      authDialog.addEventListener("close", () => {
+        authDialog.returnValue = "";
+        clearAuthFeedback();
+      });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        authDialog.addEventListener("click", (event) => {
+          if (event.target !== authDialog) return;
+          const rect = authDialog.getBoundingClientRect();
+          const inside =
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width;
+          if (!inside) authDialog.close();
+        });
+      }
+
+      togglePasswordBtn.addEventListener("click", () => {
+        const isHidden = authPasswordInput.type === "password";
+        authPasswordInput.type = isHidden ? "text" : "password";
+        togglePasswordBtn.setAttribute("aria-pressed", String(isHidden));
+        togglePasswordBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        togglePasswordBtn.textContent = isHidden ? "Hide" : "Show";
+      });
+
+      authForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!authForm.reportValidity()) return;
+
+        if (!window.supabaseClient) {
+          showAuthFeedback("Authentication service is unavailable. Please refresh and try again.");
+          return;
+        }
+
+        const email = document.getElementById("auth-email").value.trim();
+        const password = authPasswordInput.value;
+        const originalBtnText = authSubmitBtn.textContent;
+
+        clearAuthFeedback();
+        authSubmitBtn.disabled = true;
+        authSubmitBtn.textContent = currentAuthMode === "signup" ? "Creating Account..." : "Logging in...";
+
+        try {
+          if (currentAuthMode === "signup") {
+            const { data, error } = await window.supabaseClient.auth.signUp({ email, password });
+
+            if (error) {
+              const msg = error.message || "Unable to create account.";
+              showAuthFeedback(
+                /already registered|already exists/i.test(msg)
+                  ? "An account with this email already exists. Please switch to Login."
+                  : msg
+              );
+              return;
+            }
+
+            if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+              showAuthFeedback("An account with this email already exists. Please switch to Login.");
+              return;
+            }
+
+            if (data.session && data.user) {
+              await ensureUserSettingsRow(data.user);
+              window.location.href = "dashboard.html";
+              return;
+            }
+
+            showAuthFeedback(
+              "Account created! Please check your email inbox to confirm your address, then log in.",
+              true
+            );
+          } else {
+            const { data, error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
+
+            if (error) {
+              showAuthFeedback(error.message || "Invalid email or password.");
+              return;
+            }
+
+            if (data.session && data.user) {
+              await ensureUserSettingsRow(data.user);
+              window.location.href = "dashboard.html";
+              return;
+            }
+
+            showAuthFeedback("Login succeeded, but no active session was returned.");
+          }
+        } catch (err) {
+          showAuthFeedback(err?.message || "Something went wrong. Please try again.");
+        } finally {
+          authSubmitBtn.disabled = false;
+          authSubmitBtn.textContent = originalBtnText;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
